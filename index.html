@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova — прототип лендинга</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --bg-alt: #161922;
+    --card: #1c202b;
+    --accent: #6c5ce7;
+    --accent-2: #00d1b2;
+    --text: #f2f3f7;
+    --muted: #9aa0ae;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,17,21,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .logo { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent-2); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--muted); font-size: 0.95rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #a29bfe);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(108,92,231,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(108,92,231,0.45); }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.4); }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0,209,178,0.12);
+    color: var(--accent-2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 20px;
+  }
+
+  .hero {
+    padding: 110px 0 90px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, rgba(108,92,231,0.18), transparent 60%);
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    max-width: 780px;
+    margin: 0 auto 20px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent-2); }
+  .hero p {
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 34px;
+    font-size: 1.1rem;
+  }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .hero-note { margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
+
+  section { padding: 80px 0; }
+  .section-title { text-align: center; margin-bottom: 50px; }
+  .section-title h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .section-title p { color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 32px 26px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(108,92,231,0.4); }
+  .card .icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(108,92,231,0.15);
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+
+  .about {
+    background: var(--bg-alt);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .about-visual {
+    aspect-ratio: 4/3;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(108,92,231,0.25), rgba(0,209,178,0.15));
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .about-text h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; margin-bottom: 18px; letter-spacing: -0.02em; }
+  .about-text p { color: var(--muted); margin-bottom: 16px; }
+  .stats { display: flex; gap: 36px; margin-top: 28px; }
+  .stat strong { display: block; font-size: 1.6rem; color: var(--accent-2); }
+  .stat span { color: var(--muted); font-size: 0.85rem; }
+
+  .cta {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(108,92,231,0.15), rgba(0,209,178,0.1));
+    border-radius: 24px;
+    margin: 0 24px;
+    padding: 70px 24px;
+  }
+  .cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 16px; }
+  .cta p { color: var(--muted); margin-bottom: 30px; }
+
+  .contact {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .form-row { display: flex; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+  .form-row input, .form-row textarea {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--accent); }
+  .contact textarea { width: 100%; resize: vertical; min-height: 100px; }
+  .form-msg { margin-top: 14px; font-size: 0.9rem; color: var(--accent-2); min-height: 1.4em; }
+
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 36px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .stats { justify-content: space-between; }
+    .cta { margin: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Nova<span>.</span></div>
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#about">О продукте</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary">Оставить заявку</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Прототип · демо-версия</div>
+      <h1>Запускайте идеи <em>быстрее</em>, чем конкуренты</h1>
+      <p>Это демонстрационный лендинг-заглушка — каркас для будущего продукта. Замените текст, изображения и форму на реальные данные, когда будете готовы.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Оставить заявку</a>
+        <a href="#about" class="btn btn-ghost">Узнать больше</a>
+      </div>
+      <div class="hero-note">Без регистрации · Ответим в течение дня</div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Почему выбирают нас</h2>
+        <p>Три причины, по которым клиенты остаются с нами надолго.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h3>Быстрый старт</h3>
+          <p>Подключение занимает считанные минуты — никакой лишней настройки и сложной документации.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔒</div>
+          <h3>Надёжность</h3>
+          <p>Данные защищены современными стандартами шифрования, а инфраструктура работает без сбоев.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📈</div>
+          <h3>Рост показателей</h3>
+          <p>Клиенты отмечают заметный прирост ключевых метрик уже в первый месяц использования.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div class="about-visual" aria-hidden="true">🚀</div>
+      <div class="about-text">
+        <h2>О продукте</h2>
+        <p>Здесь — место для описания вашего продукта или услуги: какую проблему вы решаете, для кого предназначено предложение и что делает его особенным.</p>
+        <p>Замените этот текст на реальную историю компании, миссию или подробности о команде.</p>
+        <div class="stats">
+          <div class="stat"><strong>120+</strong><span>клиентов</span></div>
+          <div class="stat"><strong>98%</strong><span>довольны сервисом</span></div>
+          <div class="stat"><strong>24/7</strong><span>поддержка</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <h2>Остались вопросы?</h2>
+        <p>Оставьте заявку — мы свяжемся с вами в ближайшее время.</p>
+        <form class="contact" id="leadForm">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="text" name="contact" placeholder="Телефон или email" required>
+          </div>
+          <div class="form-row">
+            <textarea name="message" placeholder="Коротко опишите ваш запрос"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <div class="form-msg" id="formMsg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    &copy; 2026 Nova. Демонстрационный прототип лендинга.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('formMsg').textContent = 'Спасибо! Это демо-форма — данные никуда не отправляются.';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
